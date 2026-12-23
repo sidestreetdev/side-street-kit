@@ -78,7 +78,7 @@ See [the app recipe](docs/app-recipe.md) for how an app uses the logo, colors an
 | [`assets/swatches/`](assets/swatches/) | One color swatch per palette color, generated |
 | [`fonts/`](fonts/) | Overpass and Overpass Mono (SIL Open Font License) |
 | [`scripts/`](scripts/) | Token builder, contrast check, mark generator |
-| [`skill/apply-side-street/SKILL.md`](skill/apply-side-street/SKILL.md) | A Claude skill that applies the kit to an app |
+| [`skills/apply-side-street/SKILL.md`](skills/apply-side-street/SKILL.md) | A Claude skill that applies the kit to an app |
 
 ## Common jobs
 
@@ -117,7 +117,7 @@ Link the skill into your Claude skills folder:
 
 ```sh
 mkdir -p ~/.claude/skills
-ln -s "$PWD/skill/apply-side-street" ~/.claude/skills/apply-side-street
+ln -s "$PWD/skills/apply-side-street" ~/.claude/skills/apply-side-street
 ```
 
 Start a new Claude Code session in the app's repo. Then ask Claude to apply the Side Street kit, and give it the path to this repo.
