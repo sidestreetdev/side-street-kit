@@ -37,6 +37,18 @@ Set up the tools once:
 python3 -m pip install -r scripts/requirements.txt
 ```
 
+`make_marks.py` needs the cairo library to write PNG and ICO files. On a Mac, install it with Homebrew:
+
+```sh
+brew install cairo
+```
+
+If Python reports `no library called "cairo" was found`, set the Homebrew library path when you run the script:
+
+```sh
+DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib python3 scripts/make_marks.py
+```
+
 Make the mark for a new app:
 
 ```sh
