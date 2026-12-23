@@ -1,0 +1,86 @@
+{
+  "font": {
+    "sans": "'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "mono": "'Overpass Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  },
+  "neutral": {
+    "paper": "#F6F3EC",
+    "ink": "#22251F",
+    "pole": "#5A5F55",
+    "sage": "#DCE4D9"
+  },
+  "color": {
+    "green": {
+      "fill": "#4F6F5A",
+      "on_fill": "#F6F3EC",
+      "text_light": "#4F6F5A",
+      "text_dark": "#7C9381"
+    },
+    "brick": {
+      "fill": "#A4553F",
+      "on_fill": "#F6F3EC",
+      "text_light": "#A4553F",
+      "text_dark": "#B97E6C"
+    },
+    "ochre": {
+      "fill": "#C29A45",
+      "on_fill": "#22251F",
+      "text_light": "#826B36",
+      "text_dark": "#C29A45"
+    },
+    "slate": {
+      "fill": "#5B7083",
+      "on_fill": "#F6F3EC",
+      "text_light": "#5B7083",
+      "text_dark": "#7F8E9B"
+    },
+    "plum": {
+      "fill": "#765A78",
+      "on_fill": "#F6F3EC",
+      "text_light": "#765A78",
+      "text_dark": "#9B869A"
+    },
+    "denim": {
+      "fill": "#4A6A96",
+      "on_fill": "#F6F3EC",
+      "text_light": "#4A6A96",
+      "text_dark": "#778EAC"
+    },
+    "walnut": {
+      "fill": "#72574A",
+      "on_fill": "#F6F3EC",
+      "text_light": "#72574A",
+      "text_dark": "#9C897E"
+    },
+    "lavender": {
+      "fill": "#A497C4",
+      "on_fill": "#22251F",
+      "text_light": "#706982",
+      "text_dark": "#A497C4"
+    }
+  },
+  "mode": {
+    "light": {
+      "bg": "#F6F3EC",
+      "surface": "#DCE4D9",
+      "text": "#22251F",
+      "muted": "#5A5F55",
+      "border": "#5A5F55",
+      "brand": "#4F6F5A"
+    },
+    "dark": {
+      "bg": "#22251F",
+      "surface": "#33352F",
+      "text": "#F6F3EC",
+      "muted": "#8A8D84",
+      "border": "#8A8D84",
+      "brand": "#7C9381"
+    }
+  },
+  "apps": {
+    "agentsmith": "brick",
+    "spec-finder": "slate",
+    "map-trace": "denim",
+    "Fieldwise": "walnut"
+  }
+}

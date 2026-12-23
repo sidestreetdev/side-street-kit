@@ -1,0 +1,21 @@
+{
+  "_note": "Source of truth for Side Street colors. Edit here, then run scripts/build_tokens.py.",
+  "primary": {
+    "green": { "hex": "#4F6F5A", "on": "paper", "use": "Side Street only. Never an app accent." }
+  },
+  "neutrals": {
+    "paper": { "hex": "#F6F3EC", "use": "Light background, light lettering." },
+    "ink": { "hex": "#22251F", "use": "Dark background, dark lettering, body text on paper." },
+    "pole": { "hex": "#5A5F55", "use": "Signpost pole and hardware. Muted borders." },
+    "sage": { "hex": "#DCE4D9", "use": "Soft background tint for panels and highlights." }
+  },
+  "accents": {
+    "brick":    { "hex": "#A4553F", "on": "paper", "app": "agentsmith" },
+    "ochre":    { "hex": "#C29A45", "on": "ink",   "app": null },
+    "slate":    { "hex": "#5B7083", "on": "paper", "app": "spec-finder" },
+    "plum":     { "hex": "#765A78", "on": "paper", "app": null },
+    "denim":    { "hex": "#4A6A96", "on": "paper", "app": "map-trace" },
+    "walnut":   { "hex": "#72574A", "on": "paper", "app": "Fieldwise" },
+    "lavender": { "hex": "#A497C4", "on": "ink",   "app": null }
+  }
+}
