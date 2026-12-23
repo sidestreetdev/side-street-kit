@@ -1,0 +1,10 @@
+{
+  "name": "side-street-kit",
+  "description": "Apply the Side Street brand kit to an app: type, color tokens, signpost marks, footer and voice.",
+  "author": {
+    "name": "sidestreetdev",
+    "url": "https://github.com/sidestreetdev"
+  },
+  "repository": "https://github.com/sidestreetdev/side-street-kit",
+  "license": "MIT"
+}
