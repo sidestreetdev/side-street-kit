@@ -11,7 +11,9 @@ accent action color, footer and voice. It keeps its own mark, layout, shapes and
 ## Find the kit
 
 The kit is a repo with `README.md`, `docs/`, `tokens/`, `assets/`, `fonts/` and `scripts/`.
-Ask for its path if it isn't in the workspace. Read `docs/app-recipe.md` and `docs/color.md` before changing anything.
+Ask for its path if it isn't in the workspace. Pull its latest version, so the open accents are correct.
+Follow "Set up the tools once" in the kit `README.md`. Run every `uv run` command from the root of the kit repo.
+Read `docs/app-recipe.md` and `docs/color.md` before changing anything.
 
 ## Steps
 
@@ -24,7 +26,8 @@ Ask for its path if it isn't in the workspace. Read `docs/app-recipe.md` and `do
    - Go outside the set only if all seven are taken or none fits. An exception must be muted,
      clearly different from green and the set, and reach 4.5:1 with paper or ink lettering.
    - Ask the owner to confirm the accent before writing it anywhere.
-   - Record it: set the accent's `app` field, then run `python3 scripts/build_tokens.py`.
+   - Record it: set the accent's `app` field, then run `uv run scripts/build_tokens.py`.
+   - Update the app tables in the kit `README.md` and `docs/color.md` to match.
 
 3. **Set the tokens.** Copy `tokens/side-street.css` into the app (or use `side-street.json`).
    Set `data-accent="<accent>"` on `<html>`. Map:
@@ -38,7 +41,7 @@ Ask for its path if it isn't in the workspace. Read `docs/app-recipe.md` and `do
    Body, headings and UI use `--ss-font-sans`. Code, IDs and number columns use `--ss-font-mono`.
    An app's own logo may keep its display face.
 
-5. **Make the mark.** Run `python3 scripts/make_marks.py --app "<App name>" --accent <accent>`.
+5. **Make the mark.** Run `uv run scripts/make_marks.py --app "<App name>" --accent <accent>`.
    This writes `assets/apps/<slug>/` with logos, a footer mark and favicons.
    Render check: open the PNGs and confirm both blades and the lettering are visible.
 
@@ -53,10 +56,13 @@ Ask for its path if it isn't in the workspace. Read `docs/app-recipe.md` and `do
    marks. The first line says what the app does. See `docs/core-and-voice.md`.
 
 9. **Check.**
-   - `python3 scripts/build_tokens.py` passes every pair.
+   - `uv run scripts/build_tokens.py` passes every pair.
    - View the app in light and dark mode. Tab through it and confirm focus rings show on both.
    - Any new color pair you introduced reaches 4.5:1 for text, 3:1 for UI shapes.
    - The app's own mark, shapes and status colors are unchanged.
+
+10. **Save the kit changes.** Commit `tokens/`, `docs/`, `README.md` and `assets/apps/<slug>/` in the kit repo.
+    Ask the owner before you push. Tell them that another app can take the same accent until the commit is pushed.
 
 ## Report
 

@@ -7,17 +7,19 @@ Overpass ExtraBold outlines, projected through the same perspective camera
 as the blades, so it sits on the sign faces correctly.
 
 Usage:
-  python3 scripts/make_marks.py                  # Side Street + every assigned app
-  python3 scripts/make_marks.py --app "new-app" --accent ochre
-  python3 scripts/make_marks.py --no-png         # SVG only
+  uv run scripts/make_marks.py                  # Side Street + every assigned app
+  uv run scripts/make_marks.py --app "new-app" --accent ochre
+  uv run scripts/make_marks.py --no-png         # SVG only
 
-Needs: fonttools (pip install fonttools), and cairosvg + Pillow for PNG/ICO.
+Needs: run `uv sync` once. PNG and ICO output also needs the cairo library (see README.md).
 """
 import argparse
 import io
 import json
 import math
+import re
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
@@ -346,6 +348,7 @@ def frame(sc, pad, bottom_y=None, square=False):
 
 def svg_doc(box, body, bg=None, title="", rx=0):
     x, y, w, h = box
+    title = escape(title, {'"': "&quot;"})
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x:.2f} {y:.2f} {w:.2f} {h:.2f}" '
            f'width="{w:.0f}" height="{h:.0f}" role="img" aria-label="{title}">',
            f"<title>{title}</title>"]
@@ -427,6 +430,14 @@ def write(svg_text, out_svg, png_widths=(), ico=False):
         Image.open(io.BytesIO(png)).save(out_svg.with_suffix(".ico"), sizes=[(16, 16), (32, 32), (48, 48)])
 
 
+def slugify(name):
+    """Folder name for an app. Used for --app and full rebuilds, so both write to one folder."""
+    slug = re.sub(r"[\W_]+", "-", name.lower()).strip("-")
+    if not slug:
+        raise ValueError(f"no letters or digits in app name {name!r}")
+    return slug
+
+
 def build_app(slug, label, accent, out, png=True):
     a = PAL["accents"][accent]
     face, letter = a["hex"], LETTER[a["on"]]
@@ -452,7 +463,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--app", help="app name as it should read on the blade")
     ap.add_argument("--accent", choices=list(PAL["accents"]), help="accent from the fixed set")
-    ap.add_argument("--slug", help="folder name (defaults to the app name, lowercased)")
+    ap.add_argument("--slug", help="folder name (defaults to the app name in lowercase, with hyphens)")
     ap.add_argument("--out", default=str(ROOT / "assets"), help="output folder")
     ap.add_argument("--no-png", action="store_true")
     args = ap.parse_args()
@@ -462,13 +473,13 @@ def main():
     if args.app:
         if not args.accent:
             ap.error("--accent is required with --app")
-        build_app(args.slug or args.app.lower().replace(" ", "-"), args.app, args.accent, out / "apps", png)
+        build_app(args.slug or slugify(args.app), args.app, args.accent, out / "apps", png)
         return
 
     build_side_street(out, png)
     for accent, a in PAL["accents"].items():
         if a.get("app"):
-            build_app(a["app"].lower(), a["app"], accent, out / "apps", png)
+            build_app(slugify(a["app"]), a["app"], accent, out / "apps", png)
     print("Wrote marks to", out)
 
 

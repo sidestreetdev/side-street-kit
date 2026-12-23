@@ -31,38 +31,67 @@ Use this repo when you start a new app, or when you bring an old one in line.
 
 ## Common jobs
 
-Set up the tools once:
+Run every command from the root of this repo.
+
+### Set up the tools once
+
+Install [uv](https://docs.astral.sh/uv/) and the cairo library. `make_marks.py` uses cairo to write PNG and ICO files. On a Mac, use Homebrew:
 
 ```sh
-python3 -m pip install -r scripts/requirements.txt
+brew install uv cairo
 ```
 
-`make_marks.py` needs the cairo library to write PNG and ICO files. On a Mac, install it with Homebrew:
+Install the Python packages. This command creates a virtual environment in `.venv/`:
 
 ```sh
-brew install cairo
+uv sync
+```
+
+Build the tokens and marks to make sure that the setup works:
+
+```sh
+uv run scripts/build_tokens.py
+uv run scripts/make_marks.py
 ```
 
 If Python reports `no library called "cairo" was found`, set the Homebrew library path when you run the script:
 
 ```sh
-DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib python3 scripts/make_marks.py
+DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run scripts/make_marks.py
 ```
 
-Make the mark for a new app:
+### Install the Claude skill once
+
+Link the skill into your Claude skills folder:
 
 ```sh
-python3 scripts/make_marks.py --app "new-app" --accent ochre
+mkdir -p ~/.claude/skills
+ln -s "$PWD/skill/apply-side-street" ~/.claude/skills/apply-side-street
 ```
 
-Change a color, then rebuild the tokens and the contrast report:
+Start a new Claude Code session in the app's repo. Then ask Claude to apply the Side Street kit, and give it the path to this repo.
+
+### Apply the kit to an app
+
+Follow `docs/apply-checklist.md`, or use the skill.
+
+### Make the mark for a new app
 
 ```sh
-python3 scripts/build_tokens.py
-python3 scripts/make_marks.py
+uv run scripts/make_marks.py --app "new-app" --accent ochre
 ```
 
-Add the new app to `tokens/palette.json` (the `app` field on its accent) so the assignment is on record.
+Record the assignment in three places: the `app` field in `tokens/palette.json`, the table below, and the accent table in `docs/color.md`.
+Then commit the changes to this repo.
+
+### Change a color
+
+Edit `tokens/palette.json`. Then rebuild the tokens, the contrast report and the marks:
+
+```sh
+uv run scripts/build_tokens.py
+uv run scripts/make_marks.py
+```
 
 ## The apps today
 

@@ -17,7 +17,35 @@ From Google Fonts:
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
 ```
 
-Or self-host the files in `fonts/`. The tokens give fallbacks:
+Or self-host the fonts. Copy the `.ttf` files and `OFL.txt` from `fonts/` into a `fonts/` folder next to your CSS file. Then add:
+
+```css
+@font-face {
+  font-family: "Overpass";
+  src: url("fonts/Overpass%5Bwght%5D.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Overpass";
+  src: url("fonts/Overpass-Italic%5Bwght%5D.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Overpass Mono";
+  src: url("fonts/OverpassMono%5Bwght%5D.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+```
+
+`%5B` and `%5D` are the square brackets in the file names.
+
+The tokens give fallbacks:
 
 ```css
 font-family: var(--ss-font-sans);  /* Overpass, then system UI */

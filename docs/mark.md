@@ -63,8 +63,8 @@ Never draw it as a bold or angular capital "SS".
 ## Regenerating
 
 ```sh
-python3 scripts/make_marks.py                          # everything in palette.json
-python3 scripts/make_marks.py --app "new-app" --accent plum
+uv run scripts/make_marks.py                          # everything in palette.json
+uv run scripts/make_marks.py --app "new-app" --accent plum
 ```
 
 The generator draws every shape as a plain polygon in absolute coordinates.

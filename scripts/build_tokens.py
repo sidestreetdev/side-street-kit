@@ -4,7 +4,7 @@
 Reads tokens/palette.json. Writes tokens/side-street.css, tokens/side-street.json
 and docs/contrast.md. Exits non-zero if any required pair is below its target.
 
-Usage: python3 scripts/build_tokens.py
+Usage: uv run scripts/build_tokens.py
 """
 import json
 import sys
