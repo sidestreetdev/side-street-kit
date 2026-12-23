@@ -55,5 +55,5 @@ Use this for a new app or to bring an existing one in.
 
 ## 8. Save the kit changes
 
-- [ ] In the kit repo, commit `tokens/`, `docs/`, `README.md` and `assets/apps/<app>/`.
+- [ ] In the kit repo, commit `tokens/`, `docs/`, `README.md` and `assets/`.
 - [ ] Push the commit. If you skip this step, another app can take the same accent.

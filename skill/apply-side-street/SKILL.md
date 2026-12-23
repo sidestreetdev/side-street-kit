@@ -61,7 +61,7 @@ Read `docs/app-recipe.md` and `docs/color.md` before changing anything.
    - Any new color pair you introduced reaches 4.5:1 for text, 3:1 for UI shapes.
    - The app's own mark, shapes and status colors are unchanged.
 
-10. **Save the kit changes.** Commit `tokens/`, `docs/`, `README.md` and `assets/apps/<slug>/` in the kit repo.
+10. **Save the kit changes.** Commit `tokens/`, `docs/`, `README.md` and `assets/` in the kit repo.
     Ask the owner before you push. Tell them that another app can take the same accent until the commit is pushed.
 
 ## Report

@@ -1,7 +1,7 @@
 # Color
 
 All colors live in `tokens/palette.json`. Run `scripts/build_tokens.py` after any change.
-It rebuilds the CSS and JSON tokens and checks every contrast pair in `docs/contrast.md`.
+It rebuilds the CSS and JSON tokens and the swatches in `assets/swatches/`. It also checks every contrast pair in `docs/contrast.md`.
 
 ## Side Street colors
 

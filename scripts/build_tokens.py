@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build Side Street tokens and check every contrast pair.
 
-Reads tokens/palette.json. Writes tokens/side-street.css, tokens/side-street.json
-and docs/contrast.md. Exits non-zero if any required pair is below its target.
+Reads tokens/palette.json. Writes tokens/side-street.css, tokens/side-street.json,
+docs/contrast.md and the color swatches in assets/swatches/. Exits non-zero if any required pair is below its target.
 
 Usage: uv run scripts/build_tokens.py
 """
@@ -53,6 +53,17 @@ def text_tint(color, bg, toward):
         if contrast(c, bg) >= TINT_TARGET:
             return c
     raise ValueError(f"no tint found for {color}")
+
+
+def write_swatches(colors, outline):
+    """Write one SVG per color. The outline keeps paper and ink visible on a page of the same color."""
+    out = ROOT / "assets/swatches"
+    out.mkdir(parents=True, exist_ok=True)
+    for name, hexv in colors.items():
+        (out / f"{name}.svg").write_text(
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="120" height="40" '
+            f'role="img" aria-label="{name} {hexv}">\n'
+            f'<rect x="0.5" y="0.5" width="119" height="39" rx="6" fill="{hexv}" stroke="{outline}"/>\n</svg>\n')
 
 
 def main():
@@ -108,6 +119,8 @@ def main():
     check("paper text on dark surface", paper, dark_surface, TEXT_MIN)
     check("muted text on dark surface", muted_dark, dark_surface, 0)
     check("pole gray on sage (muted text)", pole, sage, TEXT_MIN)
+
+    write_swatches({n: c["hex"] for n, c in {**colors, **pal["neutrals"]}.items()}, pole)
 
     # ---- JSON tokens
     tokens = {
