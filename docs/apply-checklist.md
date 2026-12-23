@@ -4,9 +4,13 @@ Use this for a new app or to bring an existing one in.
 
 ## 0. Set up the kit
 
-- [ ] Pull the latest version of the kit repo, so the open accents are correct.
+If the app already has an accent in `tokens/palette.json` and marks in `assets/apps/`, skip this step, step 2,
+the `make_marks.py` and `build_tokens.py` commands, and step 8. You do not need a clone.
+
+- [ ] Clone `sidestreetdev/side-street-kit`. Do not change the copy that the Claude plugin installs, because an update replaces it.
+- [ ] Pull the latest version of the clone, so the open accents are correct.
 - [ ] Follow "Set up the tools once" in the kit `README.md`.
-- [ ] Run every `uv run` command from the root of the kit repo.
+- [ ] Run every `uv run` command from the root of the clone.
 
 ## 1. Look first (existing apps)
 
@@ -55,5 +59,5 @@ Use this for a new app or to bring an existing one in.
 
 ## 8. Save the kit changes
 
-- [ ] In the kit repo, commit `tokens/`, `docs/`, `README.md` and `assets/`.
+- [ ] In the clone, commit `tokens/`, `docs/`, `README.md` and `assets/`.
 - [ ] Push the commit. If you skip this step, another app can take the same accent.

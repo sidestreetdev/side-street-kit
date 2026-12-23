@@ -1,0 +1,15 @@
+{
+  "name": "side-street-kit",
+  "description": "The Side Street brand kit as a Claude Code plugin.",
+  "owner": {
+    "name": "sidestreetdev",
+    "url": "https://github.com/sidestreetdev"
+  },
+  "plugins": [
+    {
+      "name": "side-street-kit",
+      "description": "Apply the Side Street brand kit to an app: type, color tokens, signpost marks, footer and voice.",
+      "source": "./"
+    }
+  ]
+}
