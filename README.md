@@ -5,6 +5,8 @@ Each app keeps its own personality. They share a few quiet things so they read a
 
 Use this repo when you start a new app, or when you bring an old one in line.
 
+**Not a Side Street app?** This is the brand kit for my own apps. You can reuse the code, docs, color tokens and skill, but not the names, logos or marks. See [License](#license).
+
 **Mission:** Small, useful tools built on the side, with care.
 
 ## Logo
@@ -79,10 +81,12 @@ See [the app recipe](docs/app-recipe.md) for how an app uses the logo, colors an
 | [`fonts/`](fonts/) | Overpass and Overpass Mono (SIL Open Font License) |
 | [`scripts/`](scripts/) | Token builder, contrast check, mark generator |
 | [`skills/apply-side-street/SKILL.md`](skills/apply-side-street/SKILL.md) | A Claude skill that applies the kit to an app |
+| [`.claude-plugin/`](.claude-plugin/) | Makes this repo a Claude Code plugin and marketplace |
+| [`LICENSE`](LICENSE), [`NOTICE.md`](NOTICE.md) | The MIT License, and what it does not cover |
 
 ## Common jobs
 
-Run every command from the root of this repo.
+Run every shell command from the root of a clone of this repo.
 
 ### Set up the tools once
 
@@ -113,14 +117,17 @@ DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run scripts/make_marks.py
 
 ### Install the Claude skill once
 
-Link the skill into your Claude skills folder:
+In Claude Code, add this repo as a marketplace and install the plugin:
 
-```sh
-mkdir -p ~/.claude/skills
-ln -s "$PWD/skills/apply-side-street" ~/.claude/skills/apply-side-street
+```
+/plugin marketplace add sidestreetdev/side-street-kit
+/plugin install side-street-kit@side-street-kit
 ```
 
-Start a new Claude Code session in the app's repo. Then ask Claude to apply the Side Street kit, and give it the path to this repo.
+Start a new Claude Code session in the app's repo. Then ask Claude to apply the Side Street kit.
+
+If the app already has an accent and marks here, the plugin is all you need.
+For a new app, the skill asks for the path to a clone of this repo, because it adds the app to the kit.
 
 ### Apply the kit to an app
 
@@ -156,3 +163,11 @@ Update the hex values in this file and in `docs/color.md` to match.
 | map-trace | denim | <img src="assets/swatches/denim.svg" alt="Denim swatch" width="120"> | <img src="assets/apps/map-trace/logo-footer.svg" alt="map-trace signpost logo" width="120"> |
 
 Open accents: ochre, plum and lavender.
+
+## License
+
+The code, docs, color tokens and skill use the [MIT License](LICENSE).
+
+The license does not cover the Side Street name, the logos and marks in `assets/`, or the app names and logos. See [the notice](NOTICE.md).
+
+The fonts keep the [SIL Open Font License](fonts/OFL.txt).
