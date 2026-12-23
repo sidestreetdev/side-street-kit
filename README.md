@@ -70,15 +70,15 @@ See [the app recipe](docs/app-recipe.md) for how an app uses the logo, colors an
 | [`docs/app-recipe.md`](docs/app-recipe.md) | The shared base every app uses, with a footer snippet |
 | [`docs/apply-checklist.md`](docs/apply-checklist.md) | Step by step for a new or existing app |
 | [`docs/contrast.md`](docs/contrast.md) | Every contrast ratio, generated |
-| `tokens/palette.json` | The one place colors are defined |
-| `tokens/side-street.css` | CSS custom properties, light and dark |
-| `tokens/side-street.json` | The same tokens as JSON |
-| `assets/side-street/` | Master logo, favicon, ss monogram |
-| `assets/apps/<app>/` | Each app's signpost logo, footer mark and favicon |
-| `assets/swatches/` | One color swatch per palette color, generated |
-| `fonts/` | Overpass and Overpass Mono (SIL Open Font License) |
-| `scripts/` | Token builder, contrast check, mark generator |
-| `skill/apply-side-street/SKILL.md` | A Claude skill that applies the kit to an app |
+| [`tokens/palette.json`](tokens/palette.json) | The one place colors are defined |
+| [`tokens/side-street.css`](tokens/side-street.css) | CSS custom properties, light and dark |
+| [`tokens/side-street.json`](tokens/side-street.json) | The same tokens as JSON |
+| [`assets/side-street/`](assets/side-street/) | Master logo, favicon, ss monogram |
+| [`assets/apps/<app>/`](assets/apps/) | Each app's signpost logo, footer mark and favicon |
+| [`assets/swatches/`](assets/swatches/) | One color swatch per palette color, generated |
+| [`fonts/`](fonts/) | Overpass and Overpass Mono (SIL Open Font License) |
+| [`scripts/`](scripts/) | Token builder, contrast check, mark generator |
+| [`skill/apply-side-street/SKILL.md`](skill/apply-side-street/SKILL.md) | A Claude skill that applies the kit to an app |
 
 ## Common jobs
 
