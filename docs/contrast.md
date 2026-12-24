@@ -12,6 +12,8 @@ Text needs 4.5:1. Focus rings and UI lines need 3:1. Rows with no target are for
 | green text tint on ink | `#7C9381` | `#22251F` | 4.69 | 4.5 | pass |
 | green focus ring on paper | `#4F6F5A` | `#F6F3EC` | 5.05 | 3.0 | pass |
 | green focus ring on ink | `#7C9381` | `#22251F` | 4.69 | 3.0 | pass |
+| green text tint on sage (avoid) | `#4F6F5A` | `#DCE4D9` | 4.30 | - | reference |
+| green text tint on dark surface (avoid) | `#7C9381` | `#33352F` | 3.75 | - | reference |
 | brick fill, paper lettering | `#F6F3EC` | `#A4553F` | 4.80 | 4.5 | pass |
 | brick as text on paper (raw) | `#A4553F` | `#F6F3EC` | 4.80 | - | reference |
 | brick as text on ink (raw) | `#A4553F` | `#22251F` | 2.92 | - | reference |
@@ -19,6 +21,8 @@ Text needs 4.5:1. Focus rings and UI lines need 3:1. Rows with no target are for
 | brick text tint on ink | `#B97E6C` | `#22251F` | 4.63 | 4.5 | pass |
 | brick focus ring on paper | `#A4553F` | `#F6F3EC` | 4.80 | 3.0 | pass |
 | brick focus ring on ink | `#B97E6C` | `#22251F` | 4.63 | 3.0 | pass |
+| brick text tint on sage (avoid) | `#A4553F` | `#DCE4D9` | 4.09 | - | reference |
+| brick text tint on dark surface (avoid) | `#B97E6C` | `#33352F` | 3.70 | - | reference |
 | ochre fill, ink lettering | `#22251F` | `#C29A45` | 5.92 | 4.5 | pass |
 | ochre as text on paper (raw) | `#C29A45` | `#F6F3EC` | 2.37 | - | reference |
 | ochre as text on ink (raw) | `#C29A45` | `#22251F` | 5.92 | - | reference |
@@ -26,6 +30,8 @@ Text needs 4.5:1. Focus rings and UI lines need 3:1. Rows with no target are for
 | ochre text tint on ink | `#C29A45` | `#22251F` | 5.92 | 4.5 | pass |
 | ochre focus ring on paper | `#826B36` | `#F6F3EC` | 4.62 | 3.0 | pass |
 | ochre focus ring on ink | `#C29A45` | `#22251F` | 5.92 | 3.0 | pass |
+| ochre text tint on sage (avoid) | `#826B36` | `#DCE4D9` | 3.93 | - | reference |
+| ochre text tint on dark surface (avoid) | `#C29A45` | `#33352F` | 4.73 | - | reference |
 | slate fill, paper lettering | `#F6F3EC` | `#5B7083` | 4.63 | 4.5 | pass |
 | slate as text on paper (raw) | `#5B7083` | `#F6F3EC` | 4.63 | - | reference |
 | slate as text on ink (raw) | `#5B7083` | `#22251F` | 3.02 | - | reference |
@@ -33,6 +39,8 @@ Text needs 4.5:1. Focus rings and UI lines need 3:1. Rows with no target are for
 | slate text tint on ink | `#7F8E9B` | `#22251F` | 4.62 | 4.5 | pass |
 | slate focus ring on paper | `#5B7083` | `#F6F3EC` | 4.63 | 3.0 | pass |
 | slate focus ring on ink | `#7F8E9B` | `#22251F` | 4.62 | 3.0 | pass |
+| slate text tint on sage (avoid) | `#5B7083` | `#DCE4D9` | 3.95 | - | reference |
+| slate text tint on dark surface (avoid) | `#7F8E9B` | `#33352F` | 3.69 | - | reference |
 | plum fill, paper lettering | `#F6F3EC` | `#765A78` | 5.41 | 4.5 | pass |
 | plum as text on paper (raw) | `#765A78` | `#F6F3EC` | 5.41 | - | reference |
 | plum as text on ink (raw) | `#765A78` | `#22251F` | 2.59 | - | reference |
@@ -40,6 +48,8 @@ Text needs 4.5:1. Focus rings and UI lines need 3:1. Rows with no target are for
 | plum text tint on ink | `#9B869A` | `#22251F` | 4.64 | 4.5 | pass |
 | plum focus ring on paper | `#765A78` | `#F6F3EC` | 5.41 | 3.0 | pass |
 | plum focus ring on ink | `#9B869A` | `#22251F` | 4.64 | 3.0 | pass |
+| plum text tint on sage (avoid) | `#765A78` | `#DCE4D9` | 4.61 | - | reference |
+| plum text tint on dark surface (avoid) | `#9B869A` | `#33352F` | 3.71 | - | reference |
 | denim fill, paper lettering | `#F6F3EC` | `#4A6A96` | 5.00 | 4.5 | pass |
 | denim as text on paper (raw) | `#4A6A96` | `#F6F3EC` | 5.00 | - | reference |
 | denim as text on ink (raw) | `#4A6A96` | `#22251F` | 2.80 | - | reference |
@@ -47,6 +57,8 @@ Text needs 4.5:1. Focus rings and UI lines need 3:1. Rows with no target are for
 | denim text tint on ink | `#778EAC` | `#22251F` | 4.62 | 4.5 | pass |
 | denim focus ring on paper | `#4A6A96` | `#F6F3EC` | 5.00 | 3.0 | pass |
 | denim focus ring on ink | `#778EAC` | `#22251F` | 4.62 | 3.0 | pass |
+| denim text tint on sage (avoid) | `#4A6A96` | `#DCE4D9` | 4.26 | - | reference |
+| denim text tint on dark surface (avoid) | `#778EAC` | `#33352F` | 3.70 | - | reference |
 | walnut fill, paper lettering | `#F6F3EC` | `#72574A` | 5.96 | 4.5 | pass |
 | walnut as text on paper (raw) | `#72574A` | `#F6F3EC` | 5.96 | - | reference |
 | walnut as text on ink (raw) | `#72574A` | `#22251F` | 2.35 | - | reference |
@@ -54,6 +66,8 @@ Text needs 4.5:1. Focus rings and UI lines need 3:1. Rows with no target are for
 | walnut text tint on ink | `#9C897E` | `#22251F` | 4.65 | 4.5 | pass |
 | walnut focus ring on paper | `#72574A` | `#F6F3EC` | 5.96 | 3.0 | pass |
 | walnut focus ring on ink | `#9C897E` | `#22251F` | 4.65 | 3.0 | pass |
+| walnut text tint on sage (avoid) | `#72574A` | `#DCE4D9` | 5.08 | - | reference |
+| walnut text tint on dark surface (avoid) | `#9C897E` | `#33352F` | 3.72 | - | reference |
 | lavender fill, ink lettering | `#22251F` | `#A497C4` | 5.77 | 4.5 | pass |
 | lavender as text on paper (raw) | `#A497C4` | `#F6F3EC` | 2.43 | - | reference |
 | lavender as text on ink (raw) | `#A497C4` | `#22251F` | 5.77 | - | reference |
@@ -61,14 +75,15 @@ Text needs 4.5:1. Focus rings and UI lines need 3:1. Rows with no target are for
 | lavender text tint on ink | `#A497C4` | `#22251F` | 5.77 | 4.5 | pass |
 | lavender focus ring on paper | `#706982` | `#F6F3EC` | 4.70 | 3.0 | pass |
 | lavender focus ring on ink | `#A497C4` | `#22251F` | 5.77 | 3.0 | pass |
+| lavender text tint on sage (avoid) | `#706982` | `#DCE4D9` | 4.00 | - | reference |
+| lavender text tint on dark surface (avoid) | `#A497C4` | `#33352F` | 4.61 | - | reference |
 | ink body text on paper | `#22251F` | `#F6F3EC` | 14.01 | 4.5 | pass |
 | paper body text on ink | `#F6F3EC` | `#22251F` | 14.01 | 4.5 | pass |
 | ink text on sage | `#22251F` | `#DCE4D9` | 11.94 | 4.5 | pass |
 | green large text on sage (headings, signs only) | `#4F6F5A` | `#DCE4D9` | 4.30 | 3.0 | pass |
-| green small text on sage (avoid) | `#4F6F5A` | `#DCE4D9` | 4.30 | - | reference |
 | pole gray on paper (UI line) | `#5A5F55` | `#F6F3EC` | 5.92 | 3.0 | pass |
 | muted text: pole gray on paper | `#5A5F55` | `#F6F3EC` | 5.92 | 4.5 | pass |
 | muted text on ink (pole tint) | `#8A8D84` | `#22251F` | 4.60 | 4.5 | pass |
 | paper text on dark surface | `#F6F3EC` | `#33352F` | 11.21 | 4.5 | pass |
-| muted text on dark surface | `#8A8D84` | `#33352F` | 3.68 | - | reference |
+| muted text on dark surface (avoid) | `#8A8D84` | `#33352F` | 3.68 | - | reference |
 | pole gray on sage (muted text) | `#5A5F55` | `#DCE4D9` | 5.04 | 4.5 | pass |

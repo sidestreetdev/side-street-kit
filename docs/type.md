@@ -26,6 +26,7 @@ Or self-host the fonts. Copy the `.ttf` files and `OFL.txt` from `fonts/` into a
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0000-00B6, U+00B8-10FFFF;
 }
 @font-face {
   font-family: "Overpass";
@@ -33,6 +34,7 @@ Or self-host the fonts. Copy the `.ttf` files and `OFL.txt` from `fonts/` into a
   font-weight: 100 900;
   font-style: italic;
   font-display: swap;
+  unicode-range: U+0000-00B6, U+00B8-10FFFF;
 }
 @font-face {
   font-family: "Overpass Mono";
@@ -44,6 +46,12 @@ Or self-host the fonts. Copy the `.ttf` files and `OFL.txt` from `fonts/` into a
 ```
 
 `%5B` and `%5D` are the square brackets in the file names.
+
+The `unicode-range` lines leave the middle dot (`·`, U+00B7) to the next font, because the dot in Overpass takes no
+width in a browser and "Medium · oval" loses a space. Overpass Mono does not have this problem.
+
+The Overpass that Google Fonts serves has the same problem, and the `<link>` cannot set `unicode-range`.
+If your app uses middle dots, self-host the fonts.
 
 The tokens give fallbacks:
 

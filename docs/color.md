@@ -71,7 +71,29 @@ Each is the smallest mix that reaches 4.6:1.
 | Muted text and borders | pole gray `#5A5F55` (5.92) | `#8A8D84` (4.60) |
 
 Green on sage is 4.30:1. That is fine for big headings and signs, not for small text.
-Muted text on a dark panel is 3.68:1. Use it there only for large labels, or use paper.
+
+### Text on panels
+
+The text tints and the muted color are made for the page background. On `--ss-surface`, most are below 4.5:1.
+
+| Text on `--ss-surface` | Light (sage) | Dark (lifted ink) |
+|---|---|---|
+| Brick | 4.09, fails | 3.70, fails |
+| Ochre | 3.93, fails | 4.73 |
+| Slate | 3.95, fails | 3.69, fails |
+| Plum | 4.61 | 3.71, fails |
+| Denim | 4.26, fails | 3.70, fails |
+| Walnut | 5.08 | 3.72, fails |
+| Lavender | 4.00, fails | 4.61 |
+| Muted text | 5.04 | 3.68, fails |
+
+No accent passes in both modes, and muted text fails in dark mode. For every accent:
+
+- Put links, accent text and muted text on `--ss-bg`.
+- Use `--ss-text` for text on `--ss-surface`.
+
+Focus rings need only 3:1, so `--ss-accent-text` works for a ring on a panel.
+The build writes the current ratios to `docs/contrast.md`.
 
 ## Using the tokens
 
