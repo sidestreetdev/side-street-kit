@@ -84,6 +84,10 @@ def main():
         if not ok:
             failures.append(label)
 
+    sage = pal["neutrals"]["sage"]["hex"]
+    pole = pal["neutrals"]["pole"]["hex"]
+    dark_surface = mix(ink, paper, 0.08)
+
     derived = {}
     for name, c in colors.items():
         hexv = c["hex"]
@@ -103,21 +107,20 @@ def main():
         check(f"{name} text tint on ink", dark_text, ink, TEXT_MIN)
         check(f"{name} focus ring on paper", light_text, paper, UI_MIN)
         check(f"{name} focus ring on ink", dark_text, ink, UI_MIN)
+        # No target: the tints are made for paper and ink, and docs/color.md keeps accent text off panels.
+        check(f"{name} text tint on sage (avoid)", light_text, sage, 0)
+        check(f"{name} text tint on dark surface (avoid)", dark_text, dark_surface, 0)
 
-    sage = pal["neutrals"]["sage"]["hex"]
-    pole = pal["neutrals"]["pole"]["hex"]
     check("ink body text on paper", ink, paper, TEXT_MIN)
     check("paper body text on ink", paper, ink, TEXT_MIN)
     check("ink text on sage", ink, sage, TEXT_MIN)
     check("green large text on sage (headings, signs only)", colors["green"]["hex"], sage, UI_MIN)
-    check("green small text on sage (avoid)", colors["green"]["hex"], sage, 0)
     check("pole gray on paper (UI line)", pole, paper, UI_MIN)
     check("muted text: pole gray on paper", pole, paper, TEXT_MIN)
     muted_dark = text_tint(pole, ink, paper)
     check("muted text on ink (pole tint)", muted_dark, ink, TEXT_MIN)
-    dark_surface = mix(ink, paper, 0.08)
     check("paper text on dark surface", paper, dark_surface, TEXT_MIN)
-    check("muted text on dark surface", muted_dark, dark_surface, 0)
+    check("muted text on dark surface (avoid)", muted_dark, dark_surface, 0)
     check("pole gray on sage (muted text)", pole, sage, TEXT_MIN)
 
     write_swatches({n: c["hex"] for n, c in {**colors, **pal["neutrals"]}.items()}, pole)
@@ -136,7 +139,7 @@ def main():
                 "border": pole, "brand": derived["green"]["text_light"],
             },
             "dark": {
-                "bg": ink, "surface": mix(ink, paper, 0.08), "text": paper,
+                "bg": ink, "surface": dark_surface, "text": paper,
                 "muted": muted_dark, "border": muted_dark,
                 "brand": derived["green"]["text_dark"],
             },

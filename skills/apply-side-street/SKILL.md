@@ -57,12 +57,16 @@ From then on, read the kit from the clone. Run every `uv run` command from the r
 3. **Set the tokens.** Copy `tokens/side-street.css` into the app (or use `side-street.json`).
    Set `data-accent="<accent>"` on `<html>`. Map:
    - page background and text to `--ss-bg` and `--ss-text`,
-   - panels to `--ss-surface`, muted text and borders to `--ss-muted` and `--ss-border`,
+   - panels to `--ss-surface`, with `--ss-text` for all text on them,
+   - muted text and borders to `--ss-muted` and `--ss-border`,
    - primary buttons and selected states to `--ss-accent` with `--ss-on-accent` lettering,
    - links, accent text and focus rings to `--ss-accent-text`.
+   Put links, accent text and muted text on `--ss-bg`, not on `--ss-surface`, where most are below 4.5:1.
    Support light and dark mode. Never use a fill hex as text color; use the text tokens.
 
 4. **Swap the fonts.** Load Overpass and Overpass Mono (Google Fonts or `fonts/`).
+   If the app uses middle dots (`·`), self-host with the snippet in `docs/type.md`,
+   because the dot has no width in Overpass.
    Body, headings and UI use `--ss-font-sans`. Code, IDs and number columns use `--ss-font-mono`.
    An app's own logo may keep its display face.
 

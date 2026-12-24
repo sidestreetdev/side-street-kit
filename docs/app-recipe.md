@@ -6,6 +6,7 @@ Side Street apps share a base and keep their own character.
 
 1. **Type:** Overpass for text, Overpass Mono for code and numbers. See `type.md`.
 2. **Backgrounds:** paper in light mode, ink in dark mode. Sage or the lifted ink for panels.
+   Text on a panel uses `--ss-text`. Links, accent text and muted text go on the page background. See `color.md`.
 3. **Action color:** the app's accent from the fixed set, for primary buttons, links, selected states and focus rings.
    Fill and lettering come from `--ss-accent` and `--ss-on-accent`. Text and rings use `--ss-accent-text`.
 4. **Footer:** the app's signpost footer mark and the line "A Side Street project".
